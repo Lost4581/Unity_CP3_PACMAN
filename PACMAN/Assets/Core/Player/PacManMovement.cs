@@ -184,7 +184,7 @@ public class PacManMovement : MonoBehaviour
         );
     }
 
-    void SnapToGrid()
+    public void SnapToGrid()
     {
         Vector2 pos = transform.position;
         pos.x = Mathf.Round((pos.x - gridOffset.x) / cellSize) * cellSize + gridOffset.x;
@@ -200,5 +200,20 @@ public class PacManMovement : MonoBehaviour
             Points point = pointCollider.GetComponent<Points>();
             point?.Collect();
         }
+    }
+
+    public void StopMovement()
+    {
+        currentDirection = Vector2.zero;
+        bufferedDirection = Vector2.zero;
+        isMoving = false;
+        targetPosition = transform.position;
+    }
+
+    public void ResetToStart(Vector2 startPos)
+    {
+        StopMovement();
+        transform.position = startPos;
+        SnapToGrid();
     }
 }

@@ -20,7 +20,7 @@ public class ScoreManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
+            // НЕ используем DontDestroyOnLoad, чтобы не тащить старые ссылки
         }
         else
         {
@@ -41,7 +41,7 @@ public class ScoreManager : MonoBehaviour
 
     public void PlaySound(AudioClip clip)
     {
-        if (clip != null && sfxSource != null)
+        if (clip != null && sfxSource != null && sfxSource.gameObject != null)
         {
             sfxSource.PlayOneShot(clip);
         }
@@ -49,9 +49,15 @@ public class ScoreManager : MonoBehaviour
 
     void UpdateScoreDisplay()
     {
-        if (scoreText != null)
+        // Ищем текст динамически, если ссылка умерла
+        if (scoreText == null || scoreText.gameObject == null)
         {
-            scoreText.text = score.ToString();
+            var textObj = GameObject.Find("ScoreText"); // или по тегу
+            if (textObj != null)
+                scoreText = textObj.GetComponent<TextMeshProUGUI>();
         }
+
+        if (scoreText != null)
+            scoreText.text = score.ToString();
     }
 }
